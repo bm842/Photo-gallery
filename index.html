@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Photo Gallery</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+}
+h1 { padding: 20px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<h1>My Photo Gallery</h1>
+<p>Welcome to my gallery</p>
+<div class="gallery" id="gallery"></div>
+<script>
+const photos = [];
+const gallery = document.getElementById("gallery");
+photos.forEach(photo => {
+  const img = document.createElement("img");
+  img.src = photo;
+  gallery.appendChild(img);
+});
+</script>
+</body>
+</html>
